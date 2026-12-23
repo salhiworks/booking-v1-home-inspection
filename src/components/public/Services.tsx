@@ -29,7 +29,7 @@ export function Services() {
   return (
     <section id="services" aria-labelledby="services-title" className="scroll-mt-20 bg-band">
       <div className="wrap pb-20 pt-14 lg:pb-28 lg:pt-20">
-        <div className="grid gap-x-8 gap-y-4 lg:grid-cols-12 lg:items-end">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-4 lg:grid-cols-12 lg:items-end">
           <h2 id="services-title" className="text-[40px] lg:col-span-7 lg:text-[64px]">
             Inspections and prices
           </h2>

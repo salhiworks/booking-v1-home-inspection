@@ -17,7 +17,7 @@ export function Footer() {
             {name || SITE.fallbackName}
           </p>
         </div>
-        <div className="mt-10 grid gap-x-8 gap-y-6 border-t border-line pt-6 text-[16px] sm:grid-cols-2 lg:mt-14 lg:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-6 border-t border-line pt-6 text-[16px] sm:grid-cols-2 lg:mt-14 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-5">
             {address && (
               <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center break-words underline-offset-4 hover:underline">

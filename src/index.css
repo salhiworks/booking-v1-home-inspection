@@ -98,47 +98,46 @@ html.dash {
   .panel { @apply border border-line bg-paper; }
   .skeleton { @apply animate-pulse bg-band; }
 
-  /* The first screen and the cutaway: one composition. --s is the scale of the drawing (1 = 1520 px wide). */
-  .hc { --s: calc(100vw / 772); position: relative; overflow: hidden; }
-  .hc-title { @apply text-[clamp(38px,11.4vw,84px)] leading-[0.98] tracking-[-0.045em]; text-wrap: initial; }
+  /* The first screen and the cutaway: one composition. --u is one unit of the drawing (it is 1530 units
+     wide and 1690 high, and the ground line is 220 units above its foot). */
+  .hc { --u: calc(100vw / 1530); position: relative; overflow: hidden; }
+  .hc-title { @apply text-[clamp(36px,11.4vw,84px)] leading-[0.98] tracking-[-0.045em]; text-wrap: initial; }
   .hc-intro { @apply relative z-10 pt-8; }
-  .hc-figure { @apply relative -mt-6 overflow-hidden; background: linear-gradient(to top, rgb(var(--band)) calc(220px * var(--s)), transparent 0); }
-  .hc-figure::before { content: ''; @apply absolute inset-x-0 bg-ink; bottom: calc(220px * var(--s)); height: 2px; }
-  .hc-draw { position: relative; width: calc(1530px * var(--s)); height: calc(1690px * var(--s)); }
-  .hc-points { @apply bg-band pb-10 pt-4; max-width: none; }
-  .hc-list { @apply mt-6; }
+  .hc-figure { @apply relative mt-4 overflow-hidden; background: linear-gradient(to top, rgb(var(--band)) calc(220 * var(--u)), transparent 0); }
+  .hc-figure::before { content: ''; @apply absolute inset-x-0 bg-ink; bottom: calc(220 * var(--u)); height: 1.5px; }
+  .hc-draw { position: relative; width: calc(1530 * var(--u)); height: calc(1690 * var(--u)); }
+  .hc-points { @apply bg-band pb-6 pt-8; max-width: none; }
+  .hc-points h2 { text-wrap: pretty; }
+  .hc-list { @apply mt-6 grid-cols-2 gap-x-10 md:grid; }
   .hc-item { @apply border-t border-rule; }
   .hc-row { @apply grid min-h-[44px] w-full grid-cols-[34px_minmax(0,1fr)_96px] items-start gap-x-4 py-4 text-left; }
   .hc-no { @apply flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full bg-vial text-[15px] font-bold leading-none text-ink transition-colors duration-150 lg:h-[34px] lg:w-[34px] lg:text-[16px]; box-shadow: 0 0 0 1.5px rgb(var(--ink)); }
   .hc-no.is-on { @apply bg-primary text-on-primary; box-shadow: 0 0 0 1.5px rgb(var(--primary)); }
   .hc-row:hover .hc-no:not(.is-on), .hc-pin:hover .hc-no:not(.is-on) { @apply bg-paper; }
-  .hc-pin { @apply absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center; }
+  .hc-pin { @apply absolute flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center md:h-11 md:w-11; }
+  .hc-pin .hc-no { @apply max-md:h-6 max-md:w-6 max-md:text-[13px]; }
   .hc-pin.is-on { z-index: 1; }
-  .hc-tag { @apply absolute left-[calc(50%+21px)] top-1/2 -translate-y-1/2 whitespace-nowrap rounded-[2px] bg-primary px-2 py-1 text-[14px] font-semibold leading-tight text-on-primary lg:left-[calc(50%+23px)] lg:text-[15px]; }
-  .hc-tag.is-left { @apply left-auto right-[calc(50%+21px)] lg:right-[calc(50%+23px)]; }
+  .hc-tag { @apply absolute left-[calc(50%+16px)] top-1/2 -translate-y-1/2 whitespace-nowrap rounded-[2px] bg-primary px-2 py-1 text-[14px] font-semibold leading-tight text-on-primary md:left-[calc(50%+21px)] lg:left-[calc(50%+23px)] lg:text-[15px]; }
+  .hc-tag.is-left { @apply md:left-auto md:right-[calc(50%+21px)] lg:right-[calc(50%+23px)]; }
   .hc-detail { @apply h-24 w-24 border border-rule bg-paper; }
 
-  @media (min-width: 768px) {
-    .hc { --s: 0.62; --house: 43%; }
-    .hc::before { content: ''; @apply absolute inset-x-0 bottom-0 border-t-2 border-ink bg-band; height: calc(220px * var(--s)); }
+  @media (min-width: 1024px) {
+    .hc { --u: 0.78px; --house: calc(50% - 100px); }
+    .hc::before { content: ''; @apply absolute inset-x-0 bottom-0 border-t-2 border-ink bg-band; height: calc(220 * var(--u)); }
     .hc-figure { @apply absolute bottom-0 mt-0 bg-none; left: var(--house); overflow: visible; }
     .hc-figure::before { content: none; }
-    .hc-intro { @apply pt-10; }
-    .hc-points { @apply relative bg-transparent pb-0 pt-20; max-width: 76rem; }
-    .hc-copy { max-width: calc(43vw - 24px - 20px); }
-    .hc-row { grid-template-columns: 34px minmax(0, 1fr); }
-    .hc-detail { display: none; }
-    .hc-item { @apply border-line; }
-    .hc-item:last-child { @apply border-t-0; min-height: calc(220px * var(--s)); }
-  }
-  @media (min-width: 1024px) {
-    .hc { --s: 0.78; --house: calc(50% - 100px); }
     .hc-title { font-size: 84px; }
     .hc-intro { @apply pt-14; }
     .hc-copy { max-width: calc(50vw - 100px - 32px - 28px); }
+    .hc-points { @apply relative bg-transparent pb-0 pt-20; max-width: 76rem; }
+    .hc-list { display: block; }
+    .hc-row { grid-template-columns: 34px minmax(0, 1fr); }
+    .hc-detail { display: none; }
+    .hc-item { @apply border-line; }
+    .hc-item:last-child { @apply border-t-0; min-height: calc(220 * var(--u)); }
   }
-  @media (min-width: 1280px) { .hc { --s: 0.9; } .hc-title { font-size: 96px; } .hc-copy { max-width: 440px; } }
-  @media (min-width: 1440px) { .hc { --s: 1; } .hc-title { font-size: 104px; } }
+  @media (min-width: 1280px) { .hc { --u: 0.9px; } .hc-title { font-size: 96px; } .hc-copy { max-width: 440px; } }
+  @media (min-width: 1440px) { .hc { --u: 1px; } .hc-title { font-size: 104px; } }
 
   .spec-row { @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-4 md:grid-cols-[minmax(0,1fr)_9rem_7rem_6rem] lg:grid-cols-[minmax(0,1fr)_12rem_9rem_7rem] lg:gap-x-8; }
   .photo-wrap { @apply mx-auto w-full max-w-site pt-0 sm:px-6 sm:pt-16 lg:px-8 lg:pt-24; }
@@ -185,7 +184,13 @@ html.dash {
 /* The cutaway drawing: line weights stay the same at every size. */
 .dw-cut, .dw-line, .dw-hair, .dw-wire { fill: none; stroke: rgb(var(--ink)); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .dw-cut { stroke-width: 2.25; }
-.dw-hair { stroke: color-mix(in srgb, rgb(var(--ink)) 42%, white); stroke-width: 1; }
+@media (max-width: 767px) {
+  .dw-cut { stroke-width: 1.5; }
+  .dw-line { stroke-width: 1.1; }
+  .dw-hair { stroke-width: 0.6; }
+}
+.dw-hair { stroke: color-mix(in srgb, rgb(var(--ink)) 42%, white); }
+@media (min-width: 768px) { .dw-hair { stroke-width: 1; } }
 .dw-wire { stroke: var(--w6, rgb(var(--ink) / 0.4)); stroke-dasharray: 5 3; }
 .dw-ink { fill: rgb(var(--ink)); }
 .dw-paper { fill: rgb(var(--paper)); }

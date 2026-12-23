@@ -45,7 +45,7 @@ export function Cutaway({ selected, onSelect }: { selected: number; onSelect: (n
                 tabIndex={-1}
                 onClick={() => onSelect(p.n)}
                 className={`hc-pin ${on ? 'is-on' : ''}`}
-                style={{ left: `calc(${p.at[0] + 10}px * var(--s))`, top: `calc(${p.at[1]}px * var(--s))` }}
+                style={{ left: `calc(${p.at[0] + 10} * var(--u))`, top: `calc(${p.at[1]} * var(--u))` }}
               >
                 <span className={`hc-no tnum ${on ? 'is-on' : ''}`}>{p.n}</span>
                 {on && <span className={`hc-tag ${p.labelSide === 'left' ? 'is-left' : ''}`}>{p.name}</span>}

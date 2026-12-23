@@ -12,7 +12,7 @@ const MARKS: [n: number, x: number, y: number][] = [
   [1, 38.5, 18.4],
   [3, 18.4, 62],
   [5, 62.7, 32.4],
-  [8, 14.6, 92],
+  [8, 12.4, 90.4],
 ]
 
 export function BeforeYouCome() {
@@ -42,13 +42,13 @@ export function BeforeYouCome() {
           </figcaption>
         </figure>
       </div>
-      <div className="wrap grid gap-x-8 gap-y-8 pb-20 pt-14 lg:grid-cols-12 lg:pb-28 lg:pt-20">
+      <div className="wrap grid grid-cols-1 gap-x-8 gap-y-8 pb-20 pt-14 lg:grid-cols-12 lg:pb-28 lg:pt-20">
         <h2 id="before-title" className="text-[40px] lg:col-span-4 lg:text-[48px]">
           After the inspection
         </h2>
         <ol className="lg:col-span-8">
           {STEPS.map((s) => (
-            <li key={s.title} className="grid gap-x-8 gap-y-1.5 border-t border-line py-6 first:border-t-2 first:border-ink sm:grid-cols-2">
+            <li key={s.title} className="grid grid-cols-1 gap-x-8 gap-y-1.5 border-t border-line py-6 first:border-t-2 first:border-ink sm:grid-cols-2">
               <h3 className="text-[22px] lg:text-[24px]">{s.title}</h3>
               <p className="text-[16px] text-ink-muted lg:text-[17px]">{s.body}</p>
             </li>

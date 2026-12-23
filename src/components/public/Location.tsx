@@ -81,7 +81,7 @@ export function Location() {
           )}
 
           {!loading && (address || phone || email) && (
-            <div className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
               {address && (
                 <div className="min-w-0">
                   <p className="max-w-[16rem] break-words text-[19px] leading-[1.4]">{address}</p>
