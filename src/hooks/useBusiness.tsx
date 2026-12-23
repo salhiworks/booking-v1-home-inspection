@@ -137,7 +137,7 @@ export function useBusiness() {
  * The owner's order (created_at, then name), so it never depends on how the database happens to
  * return rows that share a created_at. The service a new client starts with always comes first.
  */
-const START_HERE = "Buyer's Home Inspection"
+const START_HERE = "Buyer’s Home Inspection"
 
 export function sortServices(list: Service[]): Service[] {
   const rank = (s: Service) => (s.name === START_HERE ? 0 : 1)

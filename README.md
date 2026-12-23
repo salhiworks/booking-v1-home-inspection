@@ -73,7 +73,7 @@ The database is the source of truth; the website follows the same rules.
 | What | Where |
 | --- | --- |
 | Business name, phone, email, address, time zone, slot interval, notice | Dashboard → **Business settings** (the name field is labelled **Business name**) |
-| Services, prices, lengths | Dashboard → **Services** (Buyer's Home Inspection is listed first, then the others) |
+| Services, prices, lengths | Dashboard → **Services** (Buyer’s Home Inspection is listed first, then the others) |
 | Opening hours and closed days | Dashboard → **Business hours** and **Blocked dates** |
 | Photos | `public/images` and `src/data/images.ts` |
 | Colors | the tokens at the top of `src/index.css` (`:root` for the website, `html.dash` for the dashboard) |
