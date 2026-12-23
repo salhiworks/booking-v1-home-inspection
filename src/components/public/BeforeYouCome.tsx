@@ -32,7 +32,7 @@ export function BeforeYouCome() {
               className="block h-auto w-full"
             />
             {MARKS.map(([n, x, y]) => (
-              <span key={n} aria-hidden="true" className="hc-no tnum absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${x}%`, top: `${y}%` }}>
+              <span key={n} aria-hidden="true" className="hc-no tnum absolute max-md:h-[26px] max-md:w-[26px] max-md:text-[14px] -translate-x-1/2 -translate-y-1/2" style={{ left: `${x}%`, top: `${y}%` }}>
                 {n}
               </span>
             ))}
