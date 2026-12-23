@@ -66,7 +66,7 @@ export function Hero() {
           <h2 id="points-title" className="text-[32px] lg:text-[40px]">
             What the inspector looks at
           </h2>
-          <p className="mt-3 text-[16px] text-ink-muted">Choose a number to find it in the drawing.</p>
+          <p className="mt-3 text-[16px] text-ink-muted">The numbers match the drawing. Choose one to see the part.</p>
           <ol className="hc-list">
             {POINTS.map((p) => {
               const on = p.n === selected

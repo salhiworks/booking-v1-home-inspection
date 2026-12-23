@@ -121,7 +121,11 @@ values. Add both environment variables in your hosting settings and redeploy.
 All photos are used under the [Unsplash License](https://unsplash.com/license) (free for commercial
 use). Thank you to the photographers:
 
-%README_photos%
+- After the inspection, the numbered house: [Roger Starnes Sr](https://unsplash.com/photos/7bNemZ5dCWY) (cropped; the house number is painted out)
+- Hours and location, chimney, roof and gutter: [Zachary Keimig](https://unsplash.com/photos/a-blue-house-with-a-red-brick-chimney-gvt-wjGk4S4)
+
+The house in section on the first screen is not a photo. It is drawn in code, in
+`src/components/public/cutaway/Drawing.tsx`; its eight numbers and their words are in `points.ts` beside it.
 
 People in the photos, if any, are not staff or clients of any business using this template.
 Replace the photos with your own whenever you can.

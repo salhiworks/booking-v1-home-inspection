@@ -114,7 +114,7 @@ html.dash {
   .hc-no { @apply flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full bg-vial text-[15px] font-bold leading-none text-ink transition-colors duration-150 lg:h-[34px] lg:w-[34px] lg:text-[16px]; box-shadow: 0 0 0 1.5px rgb(var(--ink)); }
   .hc-no.is-on { @apply bg-primary text-on-primary; box-shadow: 0 0 0 1.5px rgb(var(--primary)); }
   .hc-row:hover .hc-no:not(.is-on), .hc-pin:hover .hc-no:not(.is-on) { @apply bg-paper; }
-  .hc-pin { @apply absolute flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center md:h-11 md:w-11; }
+  .hc-pin { @apply absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full; }
   .hc-pin .hc-no { @apply max-md:h-6 max-md:w-6 max-md:text-[13px]; }
   .hc-pin.is-on { z-index: 1; }
   .hc-tag { @apply absolute left-[calc(50%+16px)] top-1/2 -translate-y-1/2 whitespace-nowrap rounded-[2px] bg-primary px-2 py-1 text-[14px] font-semibold leading-tight text-on-primary md:left-[calc(50%+21px)] lg:left-[calc(50%+23px)] lg:text-[15px]; }
@@ -122,7 +122,7 @@ html.dash {
   .hc-detail { @apply h-24 w-24 border border-rule bg-paper; }
 
   @media (min-width: 1024px) {
-    .hc { --u: 0.78px; --house: calc(50% - 100px); }
+    .hc { --u: 0.86px; --house: calc(50% - 100px); }
     .hc::before { content: ''; @apply absolute inset-x-0 bottom-0 border-t-2 border-ink bg-band; height: calc(220 * var(--u)); }
     .hc-figure { @apply absolute bottom-0 mt-0 bg-none; left: var(--house); overflow: visible; }
     .hc-figure::before { content: none; }
