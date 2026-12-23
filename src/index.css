@@ -127,11 +127,11 @@ html.dash {
     .hc-figure { @apply absolute bottom-0 mt-0 bg-none; left: var(--house); overflow: visible; }
     .hc-figure::before { content: none; }
     .hc-title { font-size: 84px; }
-    .hc-intro { @apply pt-14; }
+    .hc-intro { @apply pt-12 xl:pt-14; }
     .hc-copy { max-width: calc(50vw - 100px - 32px - 28px); }
-    .hc-points { @apply relative bg-transparent pb-0 pt-20; max-width: 76rem; }
+    .hc-points { @apply relative bg-transparent pb-0 pt-14 xl:pt-20; max-width: 76rem; }
     .hc-list { display: block; }
-    .hc-row { grid-template-columns: 34px minmax(0, 1fr); }
+    .hc-row { @apply py-3 xl:py-4; grid-template-columns: 34px minmax(0, 1fr); }
     .hc-detail { display: none; }
     .hc-item { @apply border-line; }
     .hc-item:last-child { @apply border-t-0; min-height: calc(220 * var(--u)); }

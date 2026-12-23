@@ -71,14 +71,14 @@ export function Services() {
                 return (
                   <li key={s.id} className={`spec-row border-b ${lead ? 'border-ink py-7 lg:py-10' : 'border-rule py-6'}`}>
                     <div className="min-w-0 max-md:col-span-2">
-                      <h3 className={`break-words ${lead ? 'text-[28px] lg:text-[40px]' : 'text-[22px] lg:text-[24px]'}`}>
+                      <h3 className={`break-words ${lead ? 'text-[28px] lg:text-[40px]' : 'text-[22px] leading-[1.15] lg:text-[24px]'}`}>
                         <ServiceName name={s.name} />
                       </h3>
                       {s.description && (
                         <p className={`mt-2 max-w-[36rem] text-ink-muted ${lead ? 'text-[17px] lg:text-[18px]' : 'text-[16px]'}`}>{s.description}</p>
                       )}
                     </div>
-                    <p className={`tnum max-md:col-start-1 max-md:row-start-2 ${lead ? 'text-[20px] lg:text-[26px]' : 'text-[18px] lg:text-[20px]'}`}>
+                    <p className={`tnum max-md:col-start-1 max-md:row-start-2 ${lead ? 'text-[20px] md:text-[22px] lg:text-[26px]' : 'text-[18px] lg:text-[20px]'}`}>
                       <span className="sr-only">Hours on site: </span>
                       {onSite(s.duration_minutes)}
                       <span className="md:hidden">
@@ -89,7 +89,7 @@ export function Services() {
                         <span className="font-bold">{formatFee(s.price) ?? 'Price on request'}</span>
                       </span>
                     </p>
-                    <p className={`tnum hidden font-bold md:block ${lead ? 'text-[26px]' : 'text-[20px]'}`}>
+                    <p className={`tnum hidden font-bold md:block ${lead ? 'text-[22px] lg:text-[26px]' : 'text-[18px] lg:text-[20px]'}`}>
                       <span className="sr-only">Price: </span>
                       {formatFee(s.price) ?? 'Price on request'}
                     </p>
